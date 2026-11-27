@@ -266,10 +266,21 @@ fn generate_bindings_for_chip(
     tools: &Path,
     tool: &str,
 ) -> Result<()> {
-    let sysroot_path = tools.join(format!("{tool}/esp-15.2.0_20251204/{tool}"));
-    let include_path = sysroot_path.join(format!("{tool}/include"));
     let c_path = workspace.join("c");
     let crate_path = workspace.join(format!("esp-wifi-sys-{chip}"));
+    let printf_lib = fs::read(crate_path.join("libs/libprintf.a"))?;
+    let needle = b"crosstool-NG ";
+    let version = printf_lib
+        .windows(needle.len())
+        .position(|w| w == needle)
+        .and_then(|pos| {
+            let rest = &printf_lib[pos + needle.len()..];
+            let end = rest.iter().position(|&b| b == b')')?;
+            std::str::from_utf8(&rest[..end]).ok()
+        })
+        .ok_or_else(|| anyhow!("failed to detect toolchain version from libs/libprintf.a"))?;
+    let sysroot_path = tools.join(format!("{tool}/{version}/{tool}"));
+    let include_path = sysroot_path.join(format!("{tool}/include"));
 
     // Generate the bindings using `bindgen`:
     log::info!("Generating bindings for: {chip}");
