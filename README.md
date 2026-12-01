@@ -28,7 +28,7 @@ Each crate only provides the features its chip supports. `libcoexist` is linked 
 
 To add a chip, add it to esp-wireless-drivers-3rdparty first, then run `cargo xtask <chip>`. That creates `esp-wifi-sys-<chip>`.
 
-The libraries each crate links come from `LIBS` in `xtask/src/gen.rs`, filtered to the archives present in that crate's `libs/`. `libbredr_app.a` is ignored because esp-radio doesn't link it.
+The libraries each crate links come from `LIBS` in `xtask/src/gen.rs`, filtered to the archives present in that crate's `libs/`. Features that only exist on chips shipping a library, like `bredr`, come from `LIB_FEATURES`.
 
 Depending on the `lld` version used by the toolchain you might see linker errors like this after copying the libs:
 
