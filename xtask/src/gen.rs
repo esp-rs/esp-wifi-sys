@@ -30,12 +30,19 @@ const RADIOS: &[(&str, &str, &str)] = &[
 /// `#include` in `c/include/include.h`, and the feature whose chips go in the `#if` above it.
 const FEATURE_HEADERS: &[(&str, &str)] = &[("esp_bt.h", "bt"), ("esp_coex_i154.h", "ieee802154")];
 
-/// Libraries that are shipped but not linked. esp-radio doesn't support BR/EDR.
-const UNLINKED_LIBS: &[&str] = &["bredr_app"];
+/// `(feature, library it links, feature it builds on, comment in Cargo.toml)`. These features only
+/// exist on chips that ship the library.
+const LIB_FEATURES: &[(&str, &str, &str, &str)] = &[(
+    "bredr",
+    "bredr_app",
+    "bt",
+    "Link the Bluetooth Classic (BR/EDR) controller library",
+)];
 
 /// `(library, features that enable it; empty means always linked)`.
 const LIBS: &[(&str, &[&str])] = &[
     ("ble_app", &["bt"]),
+    ("bredr_app", &["bredr"]),
     ("btdm_common", &["bt"]),
     ("btbb", &["bt", "ieee802154"]),
     ("btdm_app", &["bt"]),
@@ -159,7 +166,7 @@ pub(crate) fn load(name: &str, drivers: &Path) -> Result<Chip> {
         "riscv32imc-unknown-none-elf".to_string()
     };
 
-    let radios = RADIOS
+    let mut radios: Vec<&'static str> = RADIOS
         .iter()
         .filter(|(_, symbol, _)| defines(&sdkconfig, symbol))
         .map(|(feature, _, _)| *feature)
@@ -175,11 +182,16 @@ pub(crate) fn load(name: &str, drivers: &Path) -> Result<Chip> {
         .collect::<Vec<_>>();
     libs.sort();
     for lib in &libs {
-        if !LIBS.iter().any(|(known, _)| known == lib) && !UNLINKED_LIBS.contains(&lib.as_str()) {
+        if !LIBS.iter().any(|(known, _)| known == lib) {
             anyhow::bail!(
                 "libs/{name}/lib{lib}.a in {} is not in `LIBS` in xtask/src/gen.rs",
                 drivers.display()
             );
+        }
+    }
+    for (feature, lib, base, _) in LIB_FEATURES {
+        if libs.iter().any(|have| have == lib) && radios.contains(base) {
+            radios.push(feature);
         }
     }
 
@@ -203,12 +215,28 @@ fn crate_version(existing: Option<&str>) -> String {
         .unwrap_or_else(|| "0.3.0".to_string())
 }
 
+/// The chip's link features in `Cargo.toml` order: `(feature, feature it builds on, comment)`.
+fn features(chip: &Chip) -> Vec<(&'static str, Option<&'static str>, &'static str)> {
+    let mut features = Vec::new();
+    for (feature, _, comment) in RADIOS {
+        if !chip.has(feature) {
+            continue;
+        }
+        features.push((*feature, None, *comment));
+        for (extra, _, base, comment) in LIB_FEATURES {
+            if base == feature && chip.has(extra) {
+                features.push((*extra, Some(*base), *comment));
+            }
+        }
+    }
+    features
+}
+
 pub(crate) fn cargo_toml(chip: &Chip, existing: Option<&str>) -> String {
     let mut radios = String::new();
-    for (feature, _, comment) in RADIOS {
-        if chip.has(feature) {
-            radios.push_str(&format!("# {comment}\n{feature} = []\n"));
-        }
+    for (feature, base, comment) in features(chip) {
+        let deps = base.map(|base| format!("\"{base}\"")).unwrap_or_default();
+        radios.push_str(&format!("# {comment}\n{feature} = [{deps}]\n"));
     }
     let radios = if radios.is_empty() {
         "\n".to_string()
@@ -269,13 +297,11 @@ pub(crate) fn cargo_toml(chip: &Chip, existing: Option<&str>) -> String {
 
 pub(crate) fn build_rs(chip: &Chip) -> Result<String> {
     let mut vars = String::new();
-    for (feature, _, _) in RADIOS {
-        if chip.has(feature) {
-            vars.push_str(&format!(
-                "    let {feature} = env::var_os(\"CARGO_FEATURE_{}\").is_some();\n",
-                feature.to_uppercase()
-            ));
-        }
+    for (feature, _, _) in features(chip) {
+        vars.push_str(&format!(
+            "    let {feature} = env::var_os(\"CARGO_FEATURE_{}\").is_some();\n",
+            feature.to_uppercase()
+        ));
     }
     let mut entries = String::new();
     for (lib, features) in LIBS {
@@ -412,27 +438,30 @@ pub(crate) fn include_h(current: &str, chips: &[Chip]) -> Result<String> {
     Ok(lines.join("\n") + "\n")
 }
 
-/// The root README, with the parenthetical chip list of the `ieee802154` feature replaced.
+/// The root README, with the parenthetical chip lists of the features only some chips have
+/// replaced.
 pub(crate) fn root_readme(current: &str, chips: &[Chip]) -> Result<String> {
     let mut lines: Vec<String> = current.lines().map(str::to_string).collect();
-    let at = lines
-        .iter()
-        .position(|line| line.contains("- `ieee802154`:"))
-        .ok_or_else(|| anyhow!("README.md has no `- `ieee802154`:` line"))?;
-    let mut names: Vec<String> = chips
-        .iter()
-        .filter(|chip| chip.has("ieee802154"))
-        .map(|chip| display_name(&chip.name))
-        .collect();
-    names.sort();
-    let listed = names.join(", ");
-    let before = lines[at]
-        .rsplit_once('(')
-        .map(|(before, _)| before.to_string())
-        .ok_or_else(|| {
-            anyhow!("README.md: the `ieee802154` line has no chip list in parentheses")
-        })?;
-    lines[at] = format!("{before}({listed})");
+    for feature in ["bredr", "ieee802154"] {
+        let at = lines
+            .iter()
+            .position(|line| line.contains(&format!("- `{feature}`:")))
+            .ok_or_else(|| anyhow!("README.md has no `- `{feature}`:` line"))?;
+        let mut names: Vec<String> = chips
+            .iter()
+            .filter(|chip| chip.has(feature))
+            .map(|chip| display_name(&chip.name))
+            .collect();
+        names.sort();
+        let listed = names.join(", ");
+        let before = lines[at]
+            .rsplit_once('(')
+            .map(|(before, _)| before.to_string())
+            .ok_or_else(|| {
+                anyhow!("README.md: the `{feature}` line has no chip list in parentheses")
+            })?;
+        lines[at] = format!("{before}({listed})");
+    }
     Ok(lines.join("\n") + "\n")
 }
 
