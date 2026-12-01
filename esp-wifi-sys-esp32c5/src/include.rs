@@ -779,6 +779,143 @@ pub const CONFIG_COMPILER_RT_LIB_GCCLIB: u32 = 1;
 pub const CONFIG_COMPILER_RT_LIB_NAME: &[u8; 4] = b"gcc\0";
 pub const CONFIG_COMPILER_ORPHAN_SECTIONS_ERROR: u32 = 1;
 pub const CONFIG_COMPILER_CXX_GLIBCXX_CONSTEXPR_NO_CHANGE: u32 = 1;
+pub const CONFIG_BT_ENABLED: u32 = 1;
+pub const CONFIG_BT_BLUEDROID_ENABLED: u32 = 1;
+pub const CONFIG_BT_CONTROLLER_ENABLED: u32 = 1;
+pub const CONFIG_BT_ALARM_MAX_NUM: u32 = 50;
+pub const CONFIG_BT_SMP_CRYPTO_STACK_TINYCRYPT: u32 = 1;
+pub const CONFIG_BT_BTC_TASK_STACK_SIZE: u32 = 3072;
+pub const CONFIG_BT_BLUEDROID_PINNED_TO_CORE: u32 = 0;
+pub const CONFIG_BT_BTU_TASK_STACK_SIZE: u32 = 4352;
+pub const CONFIG_BT_BLUEDROID_ESP_COEX_VSC: u32 = 1;
+pub const CONFIG_BT_BLE_ENABLED: u32 = 1;
+pub const CONFIG_BT_GATTS_ENABLE: u32 = 1;
+pub const CONFIG_BT_GATT_MAX_SR_PROFILES: u32 = 8;
+pub const CONFIG_BT_GATT_MAX_SR_ATTRIBUTES: u32 = 100;
+pub const CONFIG_BT_GATTS_SEND_SERVICE_CHANGE_AUTO: u32 = 1;
+pub const CONFIG_BT_GATTS_SEND_SERVICE_CHANGE_MODE: u32 = 0;
+pub const CONFIG_BT_GATTC_ENABLE: u32 = 1;
+pub const CONFIG_BT_GATTC_MAX_CACHE_CHAR: u32 = 40;
+pub const CONFIG_BT_GATTC_NOTIF_REG_MAX: u32 = 5;
+pub const CONFIG_BT_GATTC_CONNECT_RETRY_COUNT: u32 = 3;
+pub const CONFIG_BT_BLE_ESTAB_LINK_CONN_TOUT: u32 = 30;
+pub const CONFIG_BT_BLE_SMP_ENABLE: u32 = 1;
+pub const CONFIG_BT_BLE_SMP_BOND_NVS_FLASH: u32 = 1;
+pub const CONFIG_BT_LOG_HCI_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BT_LOG_HCI_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BT_LOG_BTM_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BT_LOG_BTM_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BT_LOG_L2CAP_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BT_LOG_L2CAP_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BT_LOG_RFCOMM_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BT_LOG_RFCOMM_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BT_LOG_SDP_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BT_LOG_SDP_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BT_LOG_GAP_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BT_LOG_GAP_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BT_LOG_BNEP_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BT_LOG_BNEP_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BT_LOG_PAN_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BT_LOG_PAN_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BT_LOG_A2D_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BT_LOG_A2D_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BT_LOG_AVDT_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BT_LOG_AVDT_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BT_LOG_AVCT_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BT_LOG_AVCT_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BT_LOG_AVRC_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BT_LOG_AVRC_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BT_LOG_MCA_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BT_LOG_MCA_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BT_LOG_HID_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BT_LOG_HID_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BT_LOG_APPL_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BT_LOG_APPL_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BT_LOG_GATT_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BT_LOG_GATT_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BT_LOG_SMP_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BT_LOG_SMP_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BT_LOG_BTIF_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BT_LOG_BTIF_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BT_LOG_BTC_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BT_LOG_BTC_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BT_LOG_OSI_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BT_LOG_OSI_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BT_LOG_BLUFI_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BT_LOG_BLUFI_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BT_ACL_CONNECTIONS: u32 = 4;
+pub const CONFIG_BT_MULTI_CONNECTION_ENBALE: u32 = 1;
+pub const CONFIG_BT_SMP_ENABLE: u32 = 1;
+pub const CONFIG_BT_SMP_MAX_BONDS: u32 = 15;
+pub const CONFIG_BT_MAX_DEVICE_NAME_LEN: u32 = 32;
+pub const CONFIG_BT_BLE_RPA_TIMEOUT: u32 = 900;
+pub const CONFIG_BT_BLE_50_FEATURES_SUPPORTED: u32 = 1;
+pub const CONFIG_BT_BLE_50_EXTEND_ADV_EN: u32 = 1;
+pub const CONFIG_BT_BLE_50_PERIODIC_ADV_EN: u32 = 1;
+pub const CONFIG_BT_BLE_50_EXTEND_SCAN_EN: u32 = 1;
+pub const CONFIG_BT_BLE_50_EXTEND_SYNC_EN: u32 = 1;
+pub const CONFIG_BT_BLE_50_DTM_TEST_EN: u32 = 1;
+pub const CONFIG_BT_BLE_FEAT_CREATE_SYNC_RETRY_MAX: u32 = 3;
+pub const CONFIG_BT_BLE_VENDOR_HCI_EN: u32 = 1;
+pub const CONFIG_BT_LE_HCI_INTERFACE_USE_RAM: u32 = 1;
+pub const CONFIG_BT_LE_CONTROLLER_NPL_OS_PORTING_SUPPORT: u32 = 1;
+pub const CONFIG_BT_LE_50_FEATURE_SUPPORT: u32 = 1;
+pub const CONFIG_BT_LE_LL_CFG_FEAT_LE_2M_PHY: u32 = 1;
+pub const CONFIG_BT_LE_LL_CFG_FEAT_LE_CODED_PHY: u32 = 1;
+pub const CONFIG_BT_LE_EXT_ADV: u32 = 1;
+pub const CONFIG_BT_LE_MAX_EXT_ADV_INSTANCES: u32 = 1;
+pub const CONFIG_BT_LE_EXT_ADV_MAX_SIZE: u32 = 1650;
+pub const CONFIG_BT_LE_ENABLE_PERIODIC_ADV: u32 = 1;
+pub const CONFIG_BT_LE_PERIODIC_ADV_SYNC_TRANSFER: u32 = 1;
+pub const CONFIG_BT_LE_MAX_PERIODIC_SYNCS: u32 = 1;
+pub const CONFIG_BT_LE_MAX_PERIODIC_ADVERTISER_LIST: u32 = 5;
+pub const CONFIG_BT_LE_MSYS_1_BLOCK_COUNT: u32 = 12;
+pub const CONFIG_BT_LE_MSYS_1_BLOCK_SIZE: u32 = 256;
+pub const CONFIG_BT_LE_MSYS_2_BLOCK_COUNT: u32 = 24;
+pub const CONFIG_BT_LE_MSYS_2_BLOCK_SIZE: u32 = 320;
+pub const CONFIG_BT_LE_MSYS_BUF_FROM_HEAP: u32 = 1;
+pub const CONFIG_BT_LE_ACL_BUF_COUNT: u32 = 10;
+pub const CONFIG_BT_LE_ACL_BUF_SIZE: u32 = 517;
+pub const CONFIG_BT_LE_HCI_EVT_BUF_SIZE: u32 = 257;
+pub const CONFIG_BT_LE_HCI_EVT_HI_BUF_COUNT: u32 = 30;
+pub const CONFIG_BT_LE_HCI_EVT_LO_BUF_COUNT: u32 = 8;
+pub const CONFIG_BT_LE_CONTROLLER_TASK_STACK_SIZE: u32 = 4096;
+pub const CONFIG_BT_LE_LL_RESOLV_LIST_SIZE: u32 = 4;
+pub const CONFIG_BT_LE_SECURITY_ENABLE: u32 = 1;
+pub const CONFIG_BT_LE_SM_LEGACY: u32 = 1;
+pub const CONFIG_BT_LE_SM_SC: u32 = 1;
+pub const CONFIG_BT_LE_LL_CFG_FEAT_LE_ENCRYPTION: u32 = 1;
+pub const CONFIG_BT_LE_WHITELIST_SIZE: u32 = 12;
+pub const CONFIG_BT_LE_LL_DUP_SCAN_LIST_COUNT: u32 = 20;
+pub const CONFIG_BT_LE_LL_SCA: u32 = 60;
+pub const CONFIG_BT_LE_MAX_CONNECTIONS: u32 = 3;
+pub const CONFIG_BT_LE_COEX_PHY_CODED_TX_RX_TLIM_DIS: u32 = 1;
+pub const CONFIG_BT_LE_COEX_PHY_CODED_TX_RX_TLIM_EFF: u32 = 0;
+pub const CONFIG_BT_LE_LP_CLK_SRC_MAIN_XTAL: u32 = 1;
+pub const CONFIG_BT_LE_USE_ESP_TIMER: u32 = 1;
+pub const CONFIG_BT_CTRL_BLE_ADV_REPORT_FLOW_CTRL_SUPP: u32 = 1;
+pub const CONFIG_BT_CTRL_BLE_ADV_REPORT_FLOW_CTRL_NUM: u32 = 100;
+pub const CONFIG_BT_CTRL_BLE_ADV_REPORT_DISCARD_THRSHOLD: u32 = 20;
+pub const CONFIG_BT_LE_SCAN_DUPL: u32 = 1;
+pub const CONFIG_BT_LE_SCAN_DUPL_TYPE_DEVICE: u32 = 1;
+pub const CONFIG_BT_LE_SCAN_DUPL_TYPE: u32 = 0;
+pub const CONFIG_BT_LE_SCAN_DUPL_CACHE_REFRESH_PERIOD: u32 = 0;
+pub const CONFIG_BT_LE_MSYS_INIT_IN_CONTROLLER: u32 = 1;
+pub const CONFIG_BT_LE_DFT_TX_POWER_LEVEL_P9: u32 = 1;
+pub const CONFIG_BT_LE_DFT_TX_POWER_LEVEL_DBM_EFF: u32 = 9;
+pub const CONFIG_BT_CTRL_SCAN_BACKOFF_UPPERLIMITMAX: u32 = 32;
+pub const CONFIG_BT_LE_CTRL_ADV_DATA_LENGTH_ZERO_AUX: u32 = 1;
+pub const CONFIG_BT_LE_RXBUF_OPT_ENABLED: u32 = 1;
+pub const CONFIG_BT_LE_CTRL_FAST_CONN_DATA_TX_EN: u32 = 1;
+pub const CONFIG_BT_LE_EXT_ADV_RESERVED_MEMORY_COUNT: u32 = 2;
+pub const CONFIG_BT_LE_CONN_RESERVED_MEMORY_COUNT: u32 = 2;
+pub const CONFIG_BT_LE_ADV_SCHED_PRIO_LOW_LEVEL: u32 = 1;
+pub const CONFIG_BT_LE_DFT_ADV_SCHED_PRIO_LEVEL: u32 = 0;
+pub const CONFIG_BT_LE_PERIODIC_ADV_SCHED_PRIO_MID_LEVEL: u32 = 1;
+pub const CONFIG_BT_LE_DFT_PERIODIC_ADV_SCHED_PRIO_LEVEL: u32 = 1;
+pub const CONFIG_BT_LE_SYNC_SCHED_PRIO_MID_LEVEL: u32 = 1;
+pub const CONFIG_BT_LE_DFT_SYNC_SCHED_PRIO_LEVEL: u32 = 1;
+pub const CONFIG_BT_LE_DFT_CH39_TX_POWER_LEVEL_DBM_EFF: u32 = 0;
 pub const CONFIG_EFUSE_MAX_BLK_LEN: u32 = 256;
 pub const CONFIG_ESP_TLS_USING_MBEDTLS: u32 = 1;
 pub const CONFIG_ESP_TLS_USE_DS_PERIPHERAL: u32 = 1;
@@ -1339,9 +1476,36 @@ pub const CONFIG_VFS_SEMIHOSTFS_MAX_MOUNT_POINTS: u32 = 1;
 pub const CONFIG_VFS_INITIALIZE_DEV_NULL: u32 = 1;
 pub const CONFIG_WL_SECTOR_SIZE_4096: u32 = 1;
 pub const CONFIG_WL_SECTOR_SIZE: u32 = 4096;
+pub const CONFIG_A2D_INITIAL_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_A2D_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_APPL_INITIAL_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_APPL_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_AVCT_INITIAL_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_AVCT_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_AVDT_INITIAL_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_AVDT_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_AVRC_INITIAL_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_AVRC_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BLE_ESTABLISH_LINK_CONNECTION_TIMEOUT: u32 = 30;
+pub const CONFIG_BLE_SMP_ENABLE: u32 = 1;
+pub const CONFIG_BLUEDROID_ENABLED: u32 = 1;
+pub const CONFIG_BLUEDROID_PINNED_TO_CORE: u32 = 0;
+pub const CONFIG_BLUFI_INITIAL_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BLUFI_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BNEP_INITIAL_TRACE_LEVEL: u32 = 2;
 pub const CONFIG_BROWNOUT_DET: u32 = 1;
 pub const CONFIG_BROWNOUT_DET_LVL: u32 = 7;
 pub const CONFIG_BROWNOUT_DET_LVL_SEL_7: u32 = 1;
+pub const CONFIG_BTC_INITIAL_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BTC_TASK_STACK_SIZE: u32 = 3072;
+pub const CONFIG_BTC_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BTH_LOG_SDP_INITIAL_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BTIF_INITIAL_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BTIF_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BTM_INITIAL_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_BTM_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_BTU_TASK_STACK_SIZE: u32 = 4352;
+pub const CONFIG_BT_NIMBLE_COEX_PHY_CODED_TX_RX_TLIM_DIS: u32 = 1;
 pub const CONFIG_COMPILER_OPTIMIZATION_LEVEL_RELEASE: u32 = 1;
 pub const CONFIG_CONSOLE_UART: u32 = 1;
 pub const CONFIG_CONSOLE_UART_BAUDRATE: u32 = 115200;
@@ -1381,15 +1545,31 @@ pub const CONFIG_ESP_SYSTEM_PM_POWER_DOWN_CPU: u32 = 1;
 pub const CONFIG_ESP_TASK_WDT: u32 = 1;
 pub const CONFIG_ESP_WIFI_SW_COEXIST_ENABLE: u32 = 1;
 pub const CONFIG_FLASHMODE_DIO: u32 = 1;
+pub const CONFIG_GAP_INITIAL_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_GAP_TRACE_LEVEL_WARNING: u32 = 1;
 pub const CONFIG_GARP_TMR_INTERVAL: u32 = 60;
+pub const CONFIG_GATTC_ENABLE: u32 = 1;
+pub const CONFIG_GATTS_ENABLE: u32 = 1;
+pub const CONFIG_GATTS_SEND_SERVICE_CHANGE_AUTO: u32 = 1;
+pub const CONFIG_GATTS_SEND_SERVICE_CHANGE_MODE: u32 = 0;
+pub const CONFIG_GATT_INITIAL_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_GATT_TRACE_LEVEL_WARNING: u32 = 1;
 pub const CONFIG_GDBSTUB_MAX_TASKS: u32 = 32;
 pub const CONFIG_GDBSTUB_SUPPORT_TASKS: u32 = 1;
+pub const CONFIG_HCI_INITIAL_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_HCI_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_HID_INITIAL_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_HID_TRACE_LEVEL_WARNING: u32 = 1;
 pub const CONFIG_INT_WDT: u32 = 1;
 pub const CONFIG_INT_WDT_TIMEOUT_MS: u32 = 300;
 pub const CONFIG_IPC_TASK_STACK_SIZE: u32 = 1024;
+pub const CONFIG_L2CAP_INITIAL_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_L2CAP_TRACE_LEVEL_WARNING: u32 = 1;
 pub const CONFIG_LOG_BOOTLOADER_LEVEL: u32 = 3;
 pub const CONFIG_LOG_BOOTLOADER_LEVEL_INFO: u32 = 1;
 pub const CONFIG_MAIN_TASK_STACK_SIZE: u32 = 3584;
+pub const CONFIG_MCA_INITIAL_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_MCA_TRACE_LEVEL_WARNING: u32 = 1;
 pub const CONFIG_MONITOR_BAUD: u32 = 115200;
 pub const CONFIG_NEWLIB_STDIN_LINE_ENDING_CR: u32 = 1;
 pub const CONFIG_NEWLIB_STDOUT_LINE_ENDING_CRLF: u32 = 1;
@@ -1397,10 +1577,20 @@ pub const CONFIG_NEWLIB_TIME_SYSCALL_USE_RTC_HRT: u32 = 1;
 pub const CONFIG_OPTIMIZATION_ASSERTIONS_SILENT: u32 = 1;
 pub const CONFIG_OPTIMIZATION_ASSERTION_LEVEL: u32 = 1;
 pub const CONFIG_OPTIMIZATION_LEVEL_RELEASE: u32 = 1;
+pub const CONFIG_OSI_INITIAL_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_OSI_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_PAN_INITIAL_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_PAN_TRACE_LEVEL_WARNING: u32 = 1;
 pub const CONFIG_PERIPH_CTRL_FUNC_IN_IRAM: u32 = 1;
 pub const CONFIG_POST_EVENTS_FROM_IRAM_ISR: u32 = 1;
 pub const CONFIG_POST_EVENTS_FROM_ISR: u32 = 1;
+pub const CONFIG_RFCOMM_INITIAL_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_RFCOMM_TRACE_LEVEL_WARNING: u32 = 1;
+pub const CONFIG_SDP_TRACE_LEVEL_WARNING: u32 = 1;
 pub const CONFIG_SEMIHOSTFS_MAX_MOUNT_POINTS: u32 = 1;
+pub const CONFIG_SMP_ENABLE: u32 = 1;
+pub const CONFIG_SMP_INITIAL_TRACE_LEVEL: u32 = 2;
+pub const CONFIG_SMP_TRACE_LEVEL_WARNING: u32 = 1;
 pub const CONFIG_SPI_FLASH_WRITING_DANGEROUS_REGIONS_ABORTS: u32 = 1;
 pub const CONFIG_STACK_CHECK_NONE: u32 = 1;
 pub const CONFIG_SUPPRESS_SELECT_DEBUG_OUTPUT: u32 = 1;
@@ -1516,7 +1706,7 @@ pub const ESP_DPP_MAX_KEY_LEN: u32 = 128;
 pub const FLOW_ID_ALL: u32 = 8;
 pub const BTWT_ID_ALL: u32 = 32;
 pub const BSS_MAX_COLOR: u32 = 63;
-pub const ESP_WIFI_MAX_CONN_NUM: u32 = 10;
+pub const ESP_WIFI_MAX_CONN_NUM: u32 = 15;
 pub const ESP_WIFI_CRYPTO_VERSION: u32 = 1;
 pub const ESP_ERR_WIFI_NOT_INIT: u32 = 12289;
 pub const ESP_ERR_WIFI_NOT_STARTED: u32 = 12290;
@@ -2017,6 +2207,11 @@ pub const SOC_LP_CORE_SUPPORT_I2C: u32 = 1;
 pub const SOC_LP_CORE_HW_AUTO_CLRWAKEUPCAUSE: u32 = 1;
 pub const SOC_LP_CORE_LP_UART_WAKEUP_KEEP_TRIGGERED: u32 = 1;
 pub const ESP_CAL_DATA_CHECK_FAIL: u32 = 1;
+pub const SOC_EXT_OSC_SLOW_GPIO_NUM: u32 = 0;
+pub const SOC_CLK_RC_FAST_FREQ_APPROX: u32 = 17500000;
+pub const SOC_CLK_RC_SLOW_FREQ_APPROX: u32 = 136000;
+pub const SOC_CLK_XTAL32K_FREQ_APPROX: u32 = 32768;
+pub const SOC_CLK_OSC_SLOW_FREQ_APPROX: u32 = 32768;
 pub const BLE_NPL_OS_ALIGNMENT: u32 = 4;
 pub const CONFIG_VERSION: u32 = 539361571;
 pub const CONFIG_MAGIC: u32 = 1515890085;
@@ -8890,7 +9085,7 @@ impl esp_wifi_btwt_info_t {
 #[derive(Copy, Clone)]
 pub struct wifi_sta_list_t {
     #[doc = "< station list"]
-    pub sta: [wifi_sta_info_t; 10usize],
+    pub sta: [wifi_sta_info_t; 15usize],
     #[doc = "< number of stations in the list (other entries are invalid)"]
     pub num: crate::c_types::c_int,
 }
@@ -11646,6 +11841,398 @@ extern "C" {
     #[doc = " @brief Wait for frequency hardware hop to complete\n"]
     pub fn phy_wait_freq_hw_hop_done();
 }
+#[doc = "< Internal 17.5MHz RC oscillator"]
+pub const soc_root_clk_t_SOC_ROOT_CLK_INT_RC_FAST: soc_root_clk_t = 0;
+#[doc = "< Internal 136kHz RC oscillator"]
+pub const soc_root_clk_t_SOC_ROOT_CLK_INT_RC_SLOW: soc_root_clk_t = 1;
+#[doc = "< External 48MHz crystal"]
+pub const soc_root_clk_t_SOC_ROOT_CLK_EXT_XTAL: soc_root_clk_t = 2;
+#[doc = "< External 32kHz crystal"]
+pub const soc_root_clk_t_SOC_ROOT_CLK_EXT_XTAL32K: soc_root_clk_t = 3;
+#[doc = "< External slow clock signal at pin0"]
+pub const soc_root_clk_t_SOC_ROOT_CLK_EXT_OSC_SLOW: soc_root_clk_t = 4;
+#[doc = " @brief Root clock"]
+pub type soc_root_clk_t = crate::c_types::c_uint;
+#[doc = "< BBPLL_CLK is the output of the PLL generator circuit"]
+pub const soc_root_clk_circuit_t_SOC_ROOT_CIRCUIT_CLK_BBPLL: soc_root_clk_circuit_t = 0;
+#[doc = " @brief ROOT clock circuit, which requires explicitly enabling the targeting circuit to use"]
+pub type soc_root_clk_circuit_t = crate::c_types::c_uint;
+#[doc = "< CPU_CLK can be sourced from XTAL, PLL, or RC_FAST by configuring soc_cpu_clk_src_t"]
+pub const soc_module_clk_t_SOC_MOD_CLK_CPU: soc_module_clk_t = 1;
+#[doc = "< RTC_FAST_CLK can be sourced from XTAL_D2 or RC_FAST by configuring soc_rtc_fast_clk_src_t"]
+pub const soc_module_clk_t_SOC_MOD_CLK_RTC_FAST: soc_module_clk_t = 2;
+#[doc = "< RTC_SLOW_CLK can be sourced from RC_SLOW, XTAL32K, or OSC_SLOW by configuring soc_rtc_slow_clk_src_t"]
+pub const soc_module_clk_t_SOC_MOD_CLK_RTC_SLOW: soc_module_clk_t = 3;
+#[doc = "< APB_CLK is highly dependent on the CPU_CLK source"]
+pub const soc_module_clk_t_SOC_MOD_CLK_APB: soc_module_clk_t = 4;
+#[doc = "< PLL_F12M_CLK is derived from SPLL (clock gating + fixed divider of 40), it has a fixed frequency of 12MHz"]
+pub const soc_module_clk_t_SOC_MOD_CLK_PLL_F12M: soc_module_clk_t = 5;
+#[doc = "< PLL_F20M_CLK is derived from SPLL (clock gating + fixed divider of 24), it has a fixed frequency of 20MHz"]
+pub const soc_module_clk_t_SOC_MOD_CLK_PLL_F20M: soc_module_clk_t = 6;
+#[doc = "< PLL_F40M_CLK is derived from SPLL (clock gating + fixed divider of 12), it has a fixed frequency of 40MHz"]
+pub const soc_module_clk_t_SOC_MOD_CLK_PLL_F40M: soc_module_clk_t = 7;
+#[doc = "< PLL_F48M_CLK is derived from SPLL (clock gating + fixed divider of 10), it has a fixed frequency of 48MHz"]
+pub const soc_module_clk_t_SOC_MOD_CLK_PLL_F48M: soc_module_clk_t = 8;
+#[doc = "< PLL_F60M_CLK is derived from SPLL (clock gating + fixed divider of 8), it has a fixed frequency of 60MHz"]
+pub const soc_module_clk_t_SOC_MOD_CLK_PLL_F60M: soc_module_clk_t = 9;
+#[doc = "< PLL_F80M_CLK is derived from SPLL (clock gating + fixed divider of 6), it has a fixed frequency of 80MHz"]
+pub const soc_module_clk_t_SOC_MOD_CLK_PLL_F80M: soc_module_clk_t = 10;
+#[doc = "< PLL_F120M_CLK is derived from SPLL (clock gating + fixed divider of 4), it has a fixed frequency of 120MHz"]
+pub const soc_module_clk_t_SOC_MOD_CLK_PLL_F120M: soc_module_clk_t = 11;
+#[doc = "< PLL_F160M_CLK is derived from SPLL (clock gating + fixed divider of 3), it has a fixed frequency of 160MHz"]
+pub const soc_module_clk_t_SOC_MOD_CLK_PLL_F160M: soc_module_clk_t = 12;
+#[doc = "< Modem APB clock comes from the CLK_160M_REF"]
+pub const soc_module_clk_t_SOC_MOD_CLK_MODEM_APB: soc_module_clk_t = 12;
+#[doc = "< PLL_F240M_CLK is derived from SPLL (clock gating + fixed divider of 2), it has a fixed frequency of 240MHz"]
+pub const soc_module_clk_t_SOC_MOD_CLK_PLL_F240M: soc_module_clk_t = 13;
+#[doc = "< SPLL is from the main XTAL oscillator frequency multipliers, it has a \"fixed\" frequency of 480MHz"]
+pub const soc_module_clk_t_SOC_MOD_CLK_SPLL: soc_module_clk_t = 14;
+#[doc = "< XTAL32K_CLK comes from the external 32kHz crystal, passing a clock gating to the peripherals"]
+pub const soc_module_clk_t_SOC_MOD_CLK_XTAL32K: soc_module_clk_t = 15;
+#[doc = "< RC_FAST_CLK comes from the internal 20MHz rc oscillator, passing a clock gating to the peripherals"]
+pub const soc_module_clk_t_SOC_MOD_CLK_RC_FAST: soc_module_clk_t = 16;
+#[doc = "< XTAL_CLK comes from the external 48MHz crystal"]
+pub const soc_module_clk_t_SOC_MOD_CLK_XTAL: soc_module_clk_t = 17;
+#[doc = "< XTAL_D2_CLK comes from the external 48MHz crystal, passing a div of 2 to the LP peripherals"]
+pub const soc_module_clk_t_SOC_MOD_CLK_XTAL_D2: soc_module_clk_t = 18;
+#[doc = "< Indication of the end of the available module clock sources"]
+pub const soc_module_clk_t_SOC_MOD_CLK_INVALID: soc_module_clk_t = 19;
+#[doc = " @brief Supported clock sources for modules (CPU, peripherals, RTC, etc.)\n\n @note enum starts from 1, to save 0 for special purpose"]
+pub type soc_module_clk_t = crate::c_types::c_uint;
+#[doc = "< Select XTAL_CLK as CPU_CLK source"]
+pub const soc_cpu_clk_src_t_SOC_CPU_CLK_SRC_XTAL: soc_cpu_clk_src_t = 17;
+#[doc = "< Select RC_FAST_CLK as CPU_CLK source"]
+pub const soc_cpu_clk_src_t_SOC_CPU_CLK_SRC_RC_FAST: soc_cpu_clk_src_t = 16;
+#[doc = "< Select PLL_F160M_CLK as CPU_CLK source (PLL_F160M_CLK is derived from SPLL (480MHz), which is the output of the main crystal oscillator frequency multiplier)"]
+pub const soc_cpu_clk_src_t_SOC_CPU_CLK_SRC_PLL_F160M: soc_cpu_clk_src_t = 12;
+#[doc = "< Select PLL_F240M_CLK as CPU_CLK source (PLL_F240M_CLK is derived from SPLL (480MHz), which is the output of the main crystal oscillator frequency multiplier)"]
+pub const soc_cpu_clk_src_t_SOC_CPU_CLK_SRC_PLL_F240M: soc_cpu_clk_src_t = 13;
+#[doc = "< Invalid CPU_CLK source"]
+pub const soc_cpu_clk_src_t_SOC_CPU_CLK_SRC_INVALID: soc_cpu_clk_src_t = 19;
+#[doc = " @brief CPU_CLK mux inputs, which are the supported clock sources for the CPU_CLK\n @note Enum values are matched with the register field values on purpose"]
+pub type soc_cpu_clk_src_t = crate::c_types::c_uint;
+#[doc = "< Select RC_SLOW_CLK as RTC_SLOW_CLK source"]
+pub const soc_rtc_slow_clk_src_t_SOC_RTC_SLOW_CLK_SRC_RC_SLOW: soc_rtc_slow_clk_src_t = 0;
+#[doc = "< Select XTAL32K_CLK as RTC_SLOW_CLK source"]
+pub const soc_rtc_slow_clk_src_t_SOC_RTC_SLOW_CLK_SRC_XTAL32K: soc_rtc_slow_clk_src_t = 1;
+#[doc = "< Select OSC_SLOW_CLK (external slow clock) as RTC_SLOW_CLK source"]
+pub const soc_rtc_slow_clk_src_t_SOC_RTC_SLOW_CLK_SRC_OSC_SLOW: soc_rtc_slow_clk_src_t = 3;
+#[doc = "< Invalid RTC_SLOW_CLK source"]
+pub const soc_rtc_slow_clk_src_t_SOC_RTC_SLOW_CLK_SRC_INVALID: soc_rtc_slow_clk_src_t = 4;
+#[doc = "< RC_SLOW_CLK is the default clock source for RTC_SLOW_CLK"]
+pub const soc_rtc_slow_clk_src_t_SOC_RTC_SLOW_CLK_SRC_DEFAULT: soc_rtc_slow_clk_src_t = 0;
+#[doc = " @brief RTC_SLOW_CLK mux inputs, which are the supported clock sources for the RTC_SLOW_CLK\n @note Enum values are matched with the register field values on purpose"]
+pub type soc_rtc_slow_clk_src_t = crate::c_types::c_uint;
+#[doc = "< Select RC_FAST_CLK as RTC_FAST_CLK source"]
+pub const soc_rtc_fast_clk_src_t_SOC_RTC_FAST_CLK_SRC_RC_FAST: soc_rtc_fast_clk_src_t = 0;
+#[doc = "< Select XTAL_D2_CLK as RTC_FAST_CLK source"]
+pub const soc_rtc_fast_clk_src_t_SOC_RTC_FAST_CLK_SRC_XTAL_D2: soc_rtc_fast_clk_src_t = 1;
+#[doc = "< Select XTAL_CLK as RTC_FAST_CLK source"]
+pub const soc_rtc_fast_clk_src_t_SOC_RTC_FAST_CLK_SRC_XTAL: soc_rtc_fast_clk_src_t = 2;
+#[doc = "< Invalid RTC_FAST_CLK source"]
+pub const soc_rtc_fast_clk_src_t_SOC_RTC_FAST_CLK_SRC_INVALID: soc_rtc_fast_clk_src_t = 3;
+#[doc = "< XTAL_D2_CLK is the default clock source for RTC_FAST_CLK"]
+pub const soc_rtc_fast_clk_src_t_SOC_RTC_FAST_CLK_SRC_DEFAULT: soc_rtc_fast_clk_src_t = 1;
+#[doc = " @brief RTC_FAST_CLK mux inputs, which are the supported clock sources for the RTC_FAST_CLK\n @note Enum values are matched with the register field values on purpose"]
+pub type soc_rtc_fast_clk_src_t = crate::c_types::c_uint;
+#[doc = "< 40MHz XTAL"]
+pub const soc_xtal_freq_t_SOC_XTAL_FREQ_40M: soc_xtal_freq_t = 40;
+#[doc = "< 48MHz XTAL"]
+pub const soc_xtal_freq_t_SOC_XTAL_FREQ_48M: soc_xtal_freq_t = 48;
+#[doc = " @brief Possible main XTAL frequency options on the target\n @note Enum values equal to the frequency value in MHz\n @note Not all frequency values listed here are supported in IDF. Please check SOC_XTAL_SUPPORT_XXX in soc_caps.h for\n       the supported ones."]
+pub type soc_xtal_freq_t = crate::c_types::c_uint;
+#[doc = "< SYSTIMER source clock is XTAL"]
+pub const soc_periph_systimer_clk_src_t_SYSTIMER_CLK_SRC_XTAL: soc_periph_systimer_clk_src_t = 17;
+#[doc = "< SYSTIMER source clock is RC_FAST"]
+pub const soc_periph_systimer_clk_src_t_SYSTIMER_CLK_SRC_RC_FAST: soc_periph_systimer_clk_src_t =
+    16;
+#[doc = "< SYSTIMER source clock default choice is XTAL"]
+pub const soc_periph_systimer_clk_src_t_SYSTIMER_CLK_SRC_DEFAULT: soc_periph_systimer_clk_src_t =
+    17;
+#[doc = " @brief Type of SYSTIMER clock source"]
+pub type soc_periph_systimer_clk_src_t = crate::c_types::c_uint;
+#[doc = "< Select PLL_F80M as the source clock"]
+pub const soc_periph_gptimer_clk_src_t_GPTIMER_CLK_SRC_PLL_F80M: soc_periph_gptimer_clk_src_t = 10;
+#[doc = "< Select RC_FAST as the source clock"]
+pub const soc_periph_gptimer_clk_src_t_GPTIMER_CLK_SRC_RC_FAST: soc_periph_gptimer_clk_src_t = 16;
+#[doc = "< Select XTAL as the source clock"]
+pub const soc_periph_gptimer_clk_src_t_GPTIMER_CLK_SRC_XTAL: soc_periph_gptimer_clk_src_t = 17;
+#[doc = "< Select PLL_F80M as the default choice"]
+pub const soc_periph_gptimer_clk_src_t_GPTIMER_CLK_SRC_DEFAULT: soc_periph_gptimer_clk_src_t = 10;
+#[doc = " @brief Type of GPTimer clock source"]
+pub type soc_periph_gptimer_clk_src_t = crate::c_types::c_uint;
+#[doc = " @brief Type of ETM clock source"]
+pub type soc_periph_etm_clk_src_t = crate::c_types::c_int;
+#[doc = "< Select PLL_F80M as the source clock"]
+pub const soc_periph_rmt_clk_src_t_RMT_CLK_SRC_PLL_F80M: soc_periph_rmt_clk_src_t = 10;
+#[doc = "< Select RC_FAST as the source clock"]
+pub const soc_periph_rmt_clk_src_t_RMT_CLK_SRC_RC_FAST: soc_periph_rmt_clk_src_t = 16;
+#[doc = "< Select XTAL as the source clock"]
+pub const soc_periph_rmt_clk_src_t_RMT_CLK_SRC_XTAL: soc_periph_rmt_clk_src_t = 17;
+#[doc = "< Select PLL_F80M as the default choice"]
+pub const soc_periph_rmt_clk_src_t_RMT_CLK_SRC_DEFAULT: soc_periph_rmt_clk_src_t = 10;
+#[doc = " @brief Type of RMT clock source"]
+pub type soc_periph_rmt_clk_src_t = crate::c_types::c_uint;
+#[doc = "< Select APB as the source clock"]
+pub const soc_periph_pcnt_clk_src_t_PCNT_CLK_SRC_APB: soc_periph_pcnt_clk_src_t = 4;
+#[doc = "< Select APB as the default choice"]
+pub const soc_periph_pcnt_clk_src_t_PCNT_CLK_SRC_DEFAULT: soc_periph_pcnt_clk_src_t = 4;
+#[doc = " @brief Type of PCNT clock source"]
+pub type soc_periph_pcnt_clk_src_t = crate::c_types::c_uint;
+#[doc = "< Select XTAL as the source clock"]
+pub const soc_periph_temperature_sensor_clk_src_t_TEMPERATURE_SENSOR_CLK_SRC_XTAL:
+    soc_periph_temperature_sensor_clk_src_t = 17;
+#[doc = "< Select RC_FAST as the source clock"]
+pub const soc_periph_temperature_sensor_clk_src_t_TEMPERATURE_SENSOR_CLK_SRC_RC_FAST:
+    soc_periph_temperature_sensor_clk_src_t = 16;
+#[doc = "< Select XTAL as the default choice"]
+pub const soc_periph_temperature_sensor_clk_src_t_TEMPERATURE_SENSOR_CLK_SRC_DEFAULT:
+    soc_periph_temperature_sensor_clk_src_t = 17;
+#[doc = " @brief Type of Temp Sensor clock source"]
+pub type soc_periph_temperature_sensor_clk_src_t = crate::c_types::c_uint;
+#[doc = "< UART source clock is PLL_F80M"]
+pub const soc_periph_uart_clk_src_legacy_t_UART_SCLK_PLL_F80M: soc_periph_uart_clk_src_legacy_t =
+    10;
+#[doc = "< UART source clock is RC_FAST"]
+pub const soc_periph_uart_clk_src_legacy_t_UART_SCLK_RTC: soc_periph_uart_clk_src_legacy_t = 16;
+#[doc = "< UART source clock is XTAL"]
+pub const soc_periph_uart_clk_src_legacy_t_UART_SCLK_XTAL: soc_periph_uart_clk_src_legacy_t = 17;
+#[doc = "< UART source clock default choice is PLL_F80M"]
+pub const soc_periph_uart_clk_src_legacy_t_UART_SCLK_DEFAULT: soc_periph_uart_clk_src_legacy_t = 10;
+#[doc = " @brief Type of UART clock source, reserved for the legacy UART driver"]
+pub type soc_periph_uart_clk_src_legacy_t = crate::c_types::c_uint;
+#[doc = "< LP_UART source clock is RC_FAST"]
+pub const soc_periph_lp_uart_clk_src_t_LP_UART_SCLK_RC_FAST: soc_periph_lp_uart_clk_src_t = 16;
+#[doc = "< LP_UART source clock is XTAL_D2"]
+pub const soc_periph_lp_uart_clk_src_t_LP_UART_SCLK_XTAL_D2: soc_periph_lp_uart_clk_src_t = 18;
+#[doc = "< LP_UART source clock default choice is RC_FAST"]
+pub const soc_periph_lp_uart_clk_src_t_LP_UART_SCLK_DEFAULT: soc_periph_lp_uart_clk_src_t = 16;
+#[doc = " @brief Type of LP_UART clock source"]
+pub type soc_periph_lp_uart_clk_src_t = crate::c_types::c_uint;
+#[doc = "< Select PLL_F160M as the source clock"]
+pub const soc_periph_mcpwm_timer_clk_src_t_MCPWM_TIMER_CLK_SRC_PLL160M:
+    soc_periph_mcpwm_timer_clk_src_t = 12;
+#[doc = "< Select RC_FAST as the source clock"]
+pub const soc_periph_mcpwm_timer_clk_src_t_MCPWM_TIMER_CLK_SRC_RC_FAST:
+    soc_periph_mcpwm_timer_clk_src_t = 16;
+#[doc = "< Select XTAL as the source clock"]
+pub const soc_periph_mcpwm_timer_clk_src_t_MCPWM_TIMER_CLK_SRC_XTAL:
+    soc_periph_mcpwm_timer_clk_src_t = 17;
+#[doc = "< Select PLL_F160M as the default clock choice"]
+pub const soc_periph_mcpwm_timer_clk_src_t_MCPWM_TIMER_CLK_SRC_DEFAULT:
+    soc_periph_mcpwm_timer_clk_src_t = 12;
+#[doc = " @brief Type of MCPWM timer clock source"]
+pub type soc_periph_mcpwm_timer_clk_src_t = crate::c_types::c_uint;
+#[doc = "< Select PLL_F160M as the source clock"]
+pub const soc_periph_mcpwm_capture_clk_src_t_MCPWM_CAPTURE_CLK_SRC_PLL160M:
+    soc_periph_mcpwm_capture_clk_src_t = 12;
+#[doc = "< Select RC_FAST as the source clock"]
+pub const soc_periph_mcpwm_capture_clk_src_t_MCPWM_CAPTURE_CLK_SRC_RC_FAST:
+    soc_periph_mcpwm_capture_clk_src_t = 16;
+#[doc = "< Select XTAL as the source clock"]
+pub const soc_periph_mcpwm_capture_clk_src_t_MCPWM_CAPTURE_CLK_SRC_XTAL:
+    soc_periph_mcpwm_capture_clk_src_t = 17;
+#[doc = "< Select PLL_F160M as the default clock choice"]
+pub const soc_periph_mcpwm_capture_clk_src_t_MCPWM_CAPTURE_CLK_SRC_DEFAULT:
+    soc_periph_mcpwm_capture_clk_src_t = 12;
+#[doc = " @brief Type of MCPWM capture clock source"]
+pub type soc_periph_mcpwm_capture_clk_src_t = crate::c_types::c_uint;
+#[doc = "< Select PLL_F160M as the source clock"]
+pub const soc_periph_mcpwm_carrier_clk_src_t_MCPWM_CARRIER_CLK_SRC_PLL160M:
+    soc_periph_mcpwm_carrier_clk_src_t = 12;
+#[doc = "< Select RC_FAST as the source clock"]
+pub const soc_periph_mcpwm_carrier_clk_src_t_MCPWM_CARRIER_CLK_SRC_RC_FAST:
+    soc_periph_mcpwm_carrier_clk_src_t = 16;
+#[doc = "< Select XTAL as the source clock"]
+pub const soc_periph_mcpwm_carrier_clk_src_t_MCPWM_CARRIER_CLK_SRC_XTAL:
+    soc_periph_mcpwm_carrier_clk_src_t = 17;
+#[doc = "< Select PLL_F160M as the default clock choice"]
+pub const soc_periph_mcpwm_carrier_clk_src_t_MCPWM_CARRIER_CLK_SRC_DEFAULT:
+    soc_periph_mcpwm_carrier_clk_src_t = 12;
+#[doc = " @brief Type of MCPWM carrier clock source"]
+pub type soc_periph_mcpwm_carrier_clk_src_t = crate::c_types::c_uint;
+#[doc = "< Select PLL_F160M as the default source clock"]
+pub const soc_periph_i2s_clk_src_t_I2S_CLK_SRC_DEFAULT: soc_periph_i2s_clk_src_t = 12;
+#[doc = "< Select XTAL as the source clock"]
+pub const soc_periph_i2s_clk_src_t_I2S_CLK_SRC_XTAL: soc_periph_i2s_clk_src_t = 17;
+#[doc = "< Select PLL_F240M as the source clock"]
+pub const soc_periph_i2s_clk_src_t_I2S_CLK_SRC_PLL_240M: soc_periph_i2s_clk_src_t = 13;
+#[doc = "< Select PLL_F160M as the source clock"]
+pub const soc_periph_i2s_clk_src_t_I2S_CLK_SRC_PLL_160M: soc_periph_i2s_clk_src_t = 12;
+#[doc = "< Select external clock as source clock"]
+pub const soc_periph_i2s_clk_src_t_I2S_CLK_SRC_EXTERNAL: soc_periph_i2s_clk_src_t = -1;
+#[doc = " @brief I2S clock source enum"]
+pub type soc_periph_i2s_clk_src_t = crate::c_types::c_int;
+#[doc = "< Select XTAL as the source clock"]
+pub const soc_periph_i2c_clk_src_t_I2C_CLK_SRC_XTAL: soc_periph_i2c_clk_src_t = 17;
+#[doc = "< Select RC_FAST as the source clock"]
+pub const soc_periph_i2c_clk_src_t_I2C_CLK_SRC_RC_FAST: soc_periph_i2c_clk_src_t = 16;
+#[doc = "< Select XTAL as the default source clock"]
+pub const soc_periph_i2c_clk_src_t_I2C_CLK_SRC_DEFAULT: soc_periph_i2c_clk_src_t = 17;
+#[doc = " @brief Type of I2C clock source."]
+pub type soc_periph_i2c_clk_src_t = crate::c_types::c_uint;
+#[doc = "< LP_I2C source clock is RC_FAST"]
+pub const soc_periph_lp_i2c_clk_src_t_LP_I2C_SCLK_LP_FAST: soc_periph_lp_i2c_clk_src_t = 16;
+#[doc = "< LP_I2C source clock is XTAL_D2"]
+pub const soc_periph_lp_i2c_clk_src_t_LP_I2C_SCLK_XTAL_D2: soc_periph_lp_i2c_clk_src_t = 18;
+#[doc = "< LP_I2C source clock default choice is RC_FAST"]
+pub const soc_periph_lp_i2c_clk_src_t_LP_I2C_SCLK_DEFAULT: soc_periph_lp_i2c_clk_src_t = 16;
+#[doc = " @brief Type of LP_I2C clock source."]
+pub type soc_periph_lp_i2c_clk_src_t = crate::c_types::c_uint;
+#[doc = "< Select XTAL as SPI source clock"]
+pub const soc_periph_spi_clk_src_t_SPI_CLK_SRC_XTAL: soc_periph_spi_clk_src_t = 17;
+#[doc = "< Select PLL_160M as SPI source clock"]
+pub const soc_periph_spi_clk_src_t_SPI_CLK_SRC_PLL_F160M: soc_periph_spi_clk_src_t = 12;
+#[doc = "< Select RC_FAST as SPI source clock"]
+pub const soc_periph_spi_clk_src_t_SPI_CLK_SRC_RC_FAST: soc_periph_spi_clk_src_t = 16;
+#[doc = "< Select PLL_80M as SPI source clock"]
+pub const soc_periph_spi_clk_src_t_SPI_CLK_SRC_DEFAULT: soc_periph_spi_clk_src_t = 12;
+#[doc = " @brief Type of SPI clock source."]
+pub type soc_periph_spi_clk_src_t = crate::c_types::c_uint;
+#[doc = "< Select XTAL clock as the source clock"]
+pub const soc_periph_sdm_clk_src_t_SDM_CLK_SRC_XTAL: soc_periph_sdm_clk_src_t = 17;
+#[doc = "< Select PLL_F80M clock as the source clock"]
+pub const soc_periph_sdm_clk_src_t_SDM_CLK_SRC_PLL_F80M: soc_periph_sdm_clk_src_t = 10;
+#[doc = "< Select PLL_F80M clock as the default clock choice"]
+pub const soc_periph_sdm_clk_src_t_SDM_CLK_SRC_DEFAULT: soc_periph_sdm_clk_src_t = 10;
+#[doc = " @brief Sigma Delta Modulator clock source"]
+pub type soc_periph_sdm_clk_src_t = crate::c_types::c_uint;
+#[doc = "< Select XTAL clock as the source clock"]
+pub const soc_periph_glitch_filter_clk_src_t_GLITCH_FILTER_CLK_SRC_XTAL:
+    soc_periph_glitch_filter_clk_src_t = 17;
+#[doc = "< Select PLL_F80M clock as the source clock"]
+pub const soc_periph_glitch_filter_clk_src_t_GLITCH_FILTER_CLK_SRC_PLL_F80M:
+    soc_periph_glitch_filter_clk_src_t = 10;
+#[doc = "< Select PLL_F80M clock as the default clock choice"]
+pub const soc_periph_glitch_filter_clk_src_t_GLITCH_FILTER_CLK_SRC_DEFAULT:
+    soc_periph_glitch_filter_clk_src_t = 10;
+#[doc = " @brief Glitch filter clock source"]
+pub type soc_periph_glitch_filter_clk_src_t = crate::c_types::c_uint;
+#[doc = "< Select XTAL clock as the source clock"]
+pub const soc_periph_ana_cmpr_clk_src_t_ANA_CMPR_CLK_SRC_XTAL: soc_periph_ana_cmpr_clk_src_t = 17;
+#[doc = "< Select RC_FAST clock as the source clock"]
+pub const soc_periph_ana_cmpr_clk_src_t_ANA_CMPR_CLK_SRC_RC_FAST: soc_periph_ana_cmpr_clk_src_t =
+    16;
+#[doc = "< Select PLL_F80M clock as the source clock"]
+pub const soc_periph_ana_cmpr_clk_src_t_ANA_CMPR_CLK_SRC_PLL_F80M: soc_periph_ana_cmpr_clk_src_t =
+    10;
+#[doc = "< Select PLL_F80M as the default clock choice"]
+pub const soc_periph_ana_cmpr_clk_src_t_ANA_CMPR_CLK_SRC_DEFAULT: soc_periph_ana_cmpr_clk_src_t =
+    10;
+#[doc = " @brief Analog Comparator clock source"]
+pub type soc_periph_ana_cmpr_clk_src_t = crate::c_types::c_uint;
+#[doc = "< Select XTAL as the source clock"]
+pub const soc_periph_twai_clk_src_t_TWAI_CLK_SRC_XTAL: soc_periph_twai_clk_src_t = 17;
+#[doc = "< Select PLL_80M as the source clock"]
+pub const soc_periph_twai_clk_src_t_TWAI_CLK_SRC_PLL_F80M: soc_periph_twai_clk_src_t = 10;
+#[doc = "< Select PLL_80M as the default clock choice"]
+pub const soc_periph_twai_clk_src_t_TWAI_CLK_SRC_DEFAULT: soc_periph_twai_clk_src_t = 10;
+#[doc = " @brief TWAI clock source"]
+pub type soc_periph_twai_clk_src_t = crate::c_types::c_uint;
+#[doc = "< Select XTAL as the source clock"]
+pub const soc_periph_adc_digi_clk_src_t_ADC_DIGI_CLK_SRC_XTAL: soc_periph_adc_digi_clk_src_t = 17;
+#[doc = "< Select PLL_F80M as the source clock"]
+pub const soc_periph_adc_digi_clk_src_t_ADC_DIGI_CLK_SRC_PLL_F80M: soc_periph_adc_digi_clk_src_t =
+    10;
+#[doc = "< Select RC_FAST as the source clock"]
+pub const soc_periph_adc_digi_clk_src_t_ADC_DIGI_CLK_SRC_RC_FAST: soc_periph_adc_digi_clk_src_t =
+    16;
+#[doc = "< Select PLL_F80M as the default clock choice"]
+pub const soc_periph_adc_digi_clk_src_t_ADC_DIGI_CLK_SRC_DEFAULT: soc_periph_adc_digi_clk_src_t =
+    10;
+#[doc = " @brief ADC digital controller clock source"]
+pub type soc_periph_adc_digi_clk_src_t = crate::c_types::c_uint;
+#[doc = "< Select XTAL as the source clock"]
+pub const soc_periph_mwdt_clk_src_t_MWDT_CLK_SRC_XTAL: soc_periph_mwdt_clk_src_t = 17;
+#[doc = "< Select PLL fixed 80 MHz as the source clock"]
+pub const soc_periph_mwdt_clk_src_t_MWDT_CLK_SRC_PLL_F80M: soc_periph_mwdt_clk_src_t = 10;
+#[doc = "< Select RTC fast as the source clock"]
+pub const soc_periph_mwdt_clk_src_t_MWDT_CLK_SRC_RC_FAST: soc_periph_mwdt_clk_src_t = 16;
+#[doc = "< Select XTAL fixed 48 MHz as the default clock choice"]
+pub const soc_periph_mwdt_clk_src_t_MWDT_CLK_SRC_DEFAULT: soc_periph_mwdt_clk_src_t = 17;
+#[doc = " @brief MWDT clock source"]
+pub type soc_periph_mwdt_clk_src_t = crate::c_types::c_uint;
+#[doc = "< LEDC source clock will be automatically selected based on the giving resolution and duty parameter when init the timer"]
+pub const soc_periph_ledc_clk_src_legacy_t_LEDC_AUTO_CLK: soc_periph_ledc_clk_src_legacy_t = 0;
+#[doc = "< Select PLL_F80M clock as the source clock"]
+pub const soc_periph_ledc_clk_src_legacy_t_LEDC_USE_PLL_DIV_CLK: soc_periph_ledc_clk_src_legacy_t =
+    10;
+#[doc = "< Select RC_FAST as the source clock"]
+pub const soc_periph_ledc_clk_src_legacy_t_LEDC_USE_RC_FAST_CLK: soc_periph_ledc_clk_src_legacy_t =
+    16;
+#[doc = "< Select XTAL as the source clock"]
+pub const soc_periph_ledc_clk_src_legacy_t_LEDC_USE_XTAL_CLK: soc_periph_ledc_clk_src_legacy_t = 17;
+#[doc = " @brief Type of LEDC clock source, reserved for the legacy LEDC driver"]
+pub type soc_periph_ledc_clk_src_legacy_t = crate::c_types::c_uint;
+#[doc = "< Select XTAL as the source clock"]
+pub const soc_periph_parlio_clk_src_t_PARLIO_CLK_SRC_XTAL: soc_periph_parlio_clk_src_t = 17;
+#[doc = "< Select RC_FAST as the source clock"]
+pub const soc_periph_parlio_clk_src_t_PARLIO_CLK_SRC_RC_FAST: soc_periph_parlio_clk_src_t = 16;
+#[doc = "< Select PLL_F240M as the source clock"]
+pub const soc_periph_parlio_clk_src_t_PARLIO_CLK_SRC_PLL_F240M: soc_periph_parlio_clk_src_t = 13;
+#[doc = "< Select EXTERNAL clock as the source clock"]
+pub const soc_periph_parlio_clk_src_t_PARLIO_CLK_SRC_EXTERNAL: soc_periph_parlio_clk_src_t = -1;
+#[doc = "< Select PLL_F240M as the default clock choice"]
+pub const soc_periph_parlio_clk_src_t_PARLIO_CLK_SRC_DEFAULT: soc_periph_parlio_clk_src_t = 13;
+#[doc = " @brief PARLIO clock source"]
+pub type soc_periph_parlio_clk_src_t = crate::c_types::c_int;
+#[doc = "< Select XTAL as the source clock"]
+pub const soc_periph_flash_clk_src_t_FLASH_CLK_SRC_XTAL: soc_periph_flash_clk_src_t = 17;
+#[doc = "< Select RC_FAST as the source clock"]
+pub const soc_periph_flash_clk_src_t_FLASH_CLK_SRC_RC_FAST: soc_periph_flash_clk_src_t = 16;
+#[doc = "< Select SPLL as the source clock"]
+pub const soc_periph_flash_clk_src_t_FLASH_CLK_SRC_SPLL: soc_periph_flash_clk_src_t = 14;
+#[doc = "< Select XTAL as ROM default clock source"]
+pub const soc_periph_flash_clk_src_t_FLASH_CLK_SRC_ROM_DEFAULT: soc_periph_flash_clk_src_t = 17;
+#[doc = " @brief FLASH MSPI controller clock source"]
+pub type soc_periph_flash_clk_src_t = crate::c_types::c_uint;
+#[doc = "< Divided from PLL_F480M"]
+pub const soc_clkout_sig_id_t_CLKOUT_SIG_PLL_F160M: soc_clkout_sig_id_t = 1;
+#[doc = "< Divided from PLL_F160M"]
+pub const soc_clkout_sig_id_t_CLKOUT_SIG_PLL_F22M: soc_clkout_sig_id_t = 2;
+#[doc = "< Divided from PLL_F160M"]
+pub const soc_clkout_sig_id_t_CLKOUT_SIG_PLL_F40M: soc_clkout_sig_id_t = 3;
+#[doc = "< Main crystal oscillator clock"]
+pub const soc_clkout_sig_id_t_CLKOUT_SIG_XTAL: soc_clkout_sig_id_t = 5;
+#[doc = "< Divided from PLL_F160M"]
+pub const soc_clkout_sig_id_t_CLKOUT_SIG_PLL_F44M: soc_clkout_sig_id_t = 10;
+#[doc = "< From PLL, usually be 480MHz"]
+pub const soc_clkout_sig_id_t_CLKOUT_SIG_PLL_F480M: soc_clkout_sig_id_t = 11;
+#[doc = "< Divided from PLL_F160M"]
+pub const soc_clkout_sig_id_t_CLKOUT_SIG_PLL_F80M: soc_clkout_sig_id_t = 13;
+#[doc = "< APB clock for i2s"]
+pub const soc_clkout_sig_id_t_CLKOUT_SIG_I2S_APB: soc_clkout_sig_id_t = 15;
+#[doc = "< CPU clock"]
+pub const soc_clkout_sig_id_t_CLKOUT_SIG_CPU: soc_clkout_sig_id_t = 16;
+#[doc = "< AHB clock"]
+pub const soc_clkout_sig_id_t_CLKOUT_SIG_AHB: soc_clkout_sig_id_t = 17;
+#[doc = "< APB clock"]
+pub const soc_clkout_sig_id_t_CLKOUT_SIG_APB: soc_clkout_sig_id_t = 18;
+#[doc = "< External 32kHz crystal clock"]
+pub const soc_clkout_sig_id_t_CLKOUT_SIG_XTAL32K: soc_clkout_sig_id_t = 21;
+#[doc = "< External slow clock input through XTAL_32K_P"]
+pub const soc_clkout_sig_id_t_CLKOUT_SIG_EXT32K: soc_clkout_sig_id_t = 22;
+#[doc = "< RC fast clock, about 17.5MHz"]
+pub const soc_clkout_sig_id_t_CLKOUT_SIG_RC_FAST: soc_clkout_sig_id_t = 23;
+#[doc = "< RC slow clock, depends on the RTC_CLK_SRC configuration"]
+pub const soc_clkout_sig_id_t_CLKOUT_SIG_RC_SLOW: soc_clkout_sig_id_t = 25;
+pub const soc_clkout_sig_id_t_CLKOUT_SIG_INVALID: soc_clkout_sig_id_t = 255;
+#[doc = "CLOCK OUTPUT///////////////////////////////////////////////////////////"]
+pub type soc_clkout_sig_id_t = crate::c_types::c_uint;
+#[doc = "< Select to calculate frequency of RTC_SLOW_CLK"]
+pub const soc_clk_freq_calculation_src_t_CLK_CAL_RTC_SLOW: soc_clk_freq_calculation_src_t = -1;
+#[doc = "< Select to calculate frequency of RC_SLOW_CLK"]
+pub const soc_clk_freq_calculation_src_t_CLK_CAL_RC_SLOW: soc_clk_freq_calculation_src_t = 0;
+#[doc = "< Select to calculate frequency of XTAL32K_CLK"]
+pub const soc_clk_freq_calculation_src_t_CLK_CAL_32K_XTAL: soc_clk_freq_calculation_src_t = 1;
+#[doc = "< Select to calculate frequency of OSC_SLOW_CLK (external slow clock)"]
+pub const soc_clk_freq_calculation_src_t_CLK_CAL_32K_OSC_SLOW: soc_clk_freq_calculation_src_t = 2;
+#[doc = "< Select to calculate frequency of RC_FAST_CLK"]
+pub const soc_clk_freq_calculation_src_t_CLK_CAL_RC_FAST: soc_clk_freq_calculation_src_t = 3;
+#[doc = "CLOCK FREQUENCY CALCULATION////////////////////////////////////////////////////\n**\n* @brief Clock frequency calculation source selection\n*/"]
+pub type soc_clk_freq_calculation_src_t = crate::c_types::c_int;
+#[doc = " @brief ETM clock source\n @note User should select the clock source based on the power and resolution requirement"]
+pub type etm_clock_source_t = soc_periph_etm_clk_src_t;
 #[repr(C)]
 #[derive(Copy, Clone)]
 pub struct esp_etm_channel_t {
@@ -11670,7 +12257,43 @@ pub type esp_etm_task_handle_t = *mut esp_etm_task_t;
 #[doc = " @brief ETM channel configuration"]
 #[repr(C)]
 #[derive(Copy, Clone)]
-pub struct esp_etm_channel_config_t {}
+pub struct esp_etm_channel_config_t {
+    #[doc = "< Clock source for the ETM channel"]
+    pub clk_src: etm_clock_source_t,
+    #[doc = "< ETM channel flags"]
+    pub flags: esp_etm_channel_config_t_etm_chan_flags,
+}
+#[doc = " Extra configuration flags for ETM channel"]
+#[repr(C)]
+#[repr(align(4))]
+#[derive(Copy, Clone)]
+pub struct esp_etm_channel_config_t_etm_chan_flags {
+    pub _bitfield_align_1: [u8; 0],
+    pub _bitfield_1: __BindgenBitfieldUnit<[u8; 1usize]>,
+    pub __bindgen_padding_0: [u8; 3usize],
+}
+impl esp_etm_channel_config_t_etm_chan_flags {
+    #[inline]
+    pub fn allow_pd(&self) -> u32 {
+        unsafe { ::core::mem::transmute(self._bitfield_1.get(0usize, 1u8) as u32) }
+    }
+    #[inline]
+    pub fn set_allow_pd(&mut self, val: u32) {
+        unsafe {
+            let val: u32 = ::core::mem::transmute(val);
+            self._bitfield_1.set(0usize, 1u8, val as u64)
+        }
+    }
+    #[inline]
+    pub fn new_bitfield_1(allow_pd: u32) -> __BindgenBitfieldUnit<[u8; 1usize]> {
+        let mut __bindgen_bitfield_unit: __BindgenBitfieldUnit<[u8; 1usize]> = Default::default();
+        __bindgen_bitfield_unit.set(0usize, 1u8, {
+            let allow_pd: u32 = unsafe { ::core::mem::transmute(allow_pd) };
+            allow_pd as u64
+        });
+        __bindgen_bitfield_unit
+    }
+}
 extern "C" {
     #[doc = " @brief Allocate an ETM channel\n\n @note The channel can later be freed by `esp_etm_del_channel`\n\n @param[in] config ETM channel configuration\n @param[out] ret_chan Returned ETM channel handle\n @return\n      - ESP_OK: Allocate ETM channel successfully\n      - ESP_ERR_INVALID_ARG: Allocate ETM channel failed because of invalid argument\n      - ESP_ERR_NO_MEM: Allocate ETM channel failed because of out of memory\n      - ESP_ERR_NOT_FOUND: Allocate ETM channel failed because all channels are used up and no more free one\n      - ESP_FAIL: Allocate ETM channel failed because of other reasons"]
     pub fn esp_etm_new_channel(
