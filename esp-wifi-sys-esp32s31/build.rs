@@ -6,10 +6,12 @@ fn main() {
 
     let wifi = env::var_os("CARGO_FEATURE_WIFI").is_some();
     let bt = env::var_os("CARGO_FEATURE_BT").is_some();
+    let bredr = env::var_os("CARGO_FEATURE_BREDR").is_some();
     let ieee802154 = env::var_os("CARGO_FEATURE_IEEE802154").is_some();
 
     let libs = [
         ("ble_app", bt),
+        ("bredr_app", bredr),
         ("btdm_common", bt),
         ("btbb", bt || ieee802154),
         ("coexist", wifi || bt || ieee802154),

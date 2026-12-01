@@ -23,6 +23,8 @@ sys-logs = []
 wifi = []
 # Link the Bluetooth controller libraries
 bt = []
+# Link the Bluetooth Classic (BR/EDR) controller library
+bredr = ["bt"]
 # Link the libraries needed by the IEEE 802.15.4 driver
 ieee802154 = []
 
