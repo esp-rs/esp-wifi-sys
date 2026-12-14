@@ -203,16 +203,12 @@ pub(crate) fn load(name: &str, drivers: &Path) -> Result<Chip> {
     })
 }
 
-/// The `version` in the crate's current `Cargo.toml`, or `0.3.0` for a new crate.
-fn crate_version(existing: Option<&str>) -> String {
-    existing
-        .and_then(|toml| {
-            toml.lines().find_map(|line| {
-                let (key, value) = line.split_once('=')?;
-                (key.trim() == "version").then(|| value.trim().trim_matches('"').to_string())
-            })
-        })
-        .unwrap_or_else(|| "0.3.0".to_string())
+/// The `version` in a crate's `Cargo.toml`.
+pub(crate) fn crate_version(toml: &str) -> Option<String> {
+    toml.lines().find_map(|line| {
+        let (key, value) = line.split_once('=')?;
+        (key.trim() == "version").then(|| value.trim().trim_matches('"').to_string())
+    })
 }
 
 /// The chip's link features in `Cargo.toml` order: `(feature, feature it builds on, comment)`.
@@ -232,7 +228,7 @@ fn features(chip: &Chip) -> Vec<(&'static str, Option<&'static str>, &'static st
     features
 }
 
-pub(crate) fn cargo_toml(chip: &Chip, existing: Option<&str>) -> String {
+pub(crate) fn cargo_toml(chip: &Chip, version: &str) -> String {
     let mut radios = String::new();
     for (feature, base, comment) in features(chip) {
         let deps = base.map(|base| format!("\"{base}\"")).unwrap_or_default();
@@ -287,7 +283,7 @@ pub(crate) fn cargo_toml(chip: &Chip, existing: Option<&str>) -> String {
          [package.metadata.docs.rs]\n\
          features = []\n",
         crate = chip.crate_name(),
-        version = crate_version(existing),
+        version = version,
         phrase = phrase,
         display = display_name(&chip.name),
         keywords = keywords,

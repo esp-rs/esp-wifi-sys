@@ -61,6 +61,11 @@ fn main() -> Result<()> {
     }
 
     let on_disk = gen::crate_dirs(&workspace)?;
+    // All crates share one version, so a new crate starts at the version of the existing ones.
+    let shared_version = on_disk.iter().find_map(|name| {
+        let toml = fs::read_to_string(workspace.join(format!("esp-wifi-sys-{name}/Cargo.toml")));
+        gen::crate_version(&toml.ok()?)
+    });
     let selected = if args.chips.is_empty() {
         let mut all = on_disk.clone();
         for name in gen::driver_chips(&drivers) {
@@ -104,11 +109,17 @@ fn main() -> Result<()> {
 
     for chip in &chips {
         let dir = workspace.join(chip.crate_name());
-        let current = fs::read_to_string(dir.join("Cargo.toml")).ok();
-        write_text(
-            &dir.join("Cargo.toml"),
-            &gen::cargo_toml(chip, current.as_deref()),
-        )?;
+        let version = fs::read_to_string(dir.join("Cargo.toml"))
+            .ok()
+            .and_then(|toml| gen::crate_version(&toml))
+            .or_else(|| shared_version.clone())
+            .ok_or_else(|| {
+                anyhow!(
+                    "no existing crate to take the version of {} from",
+                    chip.crate_name()
+                )
+            })?;
+        write_text(&dir.join("Cargo.toml"), &gen::cargo_toml(chip, &version))?;
         write_text(&dir.join("build.rs"), &gen::build_rs(chip)?)?;
         write_text(&dir.join(".cargo/config.toml"), &gen::cargo_config(chip))?;
         write_text(&dir.join("README.md"), &gen::readme(chip))?;
